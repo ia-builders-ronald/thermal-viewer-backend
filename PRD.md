@@ -110,7 +110,7 @@ Provide a scalable, secure REST API layer that:
 
 **Amazon ECR:**
 - **Repository:** `058264237306.dkr.ecr.ap-southeast-1.amazonaws.com/thermal-viewer-backend`
-- **Image Tag:** `latest`
+- **Image Tags:** `latest` (deployed) and `git-<commit>` (rollback)
 - **Purpose:** Docker image storage for EC2 deployment
 
 ### 2.4 Infrastructure
@@ -1624,7 +1624,7 @@ def decimal_to_float(obj):
 1. Auto-detect AWS account ID
 2. Login to ECR
 3. Build Docker image for linux/amd64 (EC2-compatible)
-4. Tag image with `latest`
+4. Tag image with `latest` and `git-<commit>` (`-dirty-<UTC time>` added for uncommitted changes)
 5. Push to ECR repository
 
 **Usage:**
