@@ -32,12 +32,13 @@ This script will:
 - Auto-detect your AWS account ID
 - Login to ECR
 - Build the backend Docker image for AMD64 (EC2 compatible)
-- Push to ECR: `{account}.dkr.ecr.ap-southeast-1.amazonaws.com/thermal-viewer-backend:latest`
+- Push to ECR: `{account}.dkr.ecr.ap-southeast-1.amazonaws.com/thermal-viewer-backend:latest`, plus a `git-<commit>` tag for rollback (`git-<commit>-dirty-<UTC time>` if there are uncommitted changes)
 
 **Expected output**:
 ```
 ✅ Backend image ready for deployment!
    Image: 058264237306.dkr.ecr.ap-southeast-1.amazonaws.com/thermal-viewer-backend:latest
+   Rollback tag: git-<commit>
 ```
 
 ### Step 2: Launch EC2 Instance

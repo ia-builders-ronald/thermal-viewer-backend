@@ -408,15 +408,9 @@ curl "https://dev-thermal.dabuilders.net/viewer/api/mosaic/metadata?site=leyte&s
 
 **1. Build and Push Docker Image**:
 ```bash
-# Build
-docker build -t thermal-viewer-backend .
-
-# Tag for ECR
-docker tag thermal-viewer-backend:latest 058264237306.dkr.ecr.ap-southeast-1.amazonaws.com/thermal-viewer-backend:latest
-
-# Push to ECR
-aws ecr get-login-password --region ap-southeast-1 | docker login --username AWS --password-stdin 058264237306.dkr.ecr.ap-southeast-1.amazonaws.com
-docker push 058264237306.dkr.ecr.ap-southeast-1.amazonaws.com/thermal-viewer-backend:latest
+# Builds for linux/amd64 and pushes `latest` plus a `git-<commit>` rollback tag.
+# Don't push `latest` by hand: the previous image would lose its only tag and expire.
+./scripts/build_and_push_backend.sh
 ```
 
 **2. Deploy with docker-compose**:
